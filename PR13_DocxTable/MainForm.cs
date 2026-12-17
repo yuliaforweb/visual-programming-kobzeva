@@ -6,7 +6,7 @@ public class MainForm : Form
 {
     private readonly NumericUpDown nRows = new() { Minimum = 1, Maximum = 50, Value = 6, Width = 70 };
     private readonly NumericUpDown nCols = new() { Minimum = 1, Maximum = 15, Value = 5, Width = 70 };
-    private readonly TextBox tbTitle = new() { Text = "Автоматично згенерована таблиця", Width = 330 };
+    private readonly TextBox tbTitle = new() { Text = "Таблиця добутків", Width = 330 };
     private readonly ComboBox cbFill = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
     private readonly Label lblFolder = new() { AutoSize = true };
     private readonly Button btnCreate = new() { Text = "Створити документ", Width = 170, Height = 32 };
@@ -17,18 +17,15 @@ public class MainForm : Form
     private readonly ToolStripStatusLabel lblStatus = new() { Text = "Готово" };
     private string folder = AppContext.BaseDirectory;
     private string? lastFile;
-    private readonly string? demo;
 
-    public MainForm(string? demo)
+    public MainForm()
     {
-        this.demo = demo;
         Text = "Створення таблиці в документі";
         ClientSize = new Size(840, 520);
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font("Segoe UI", 9.5f);
         BuildUi();
         Preview();
-        Shown += (_, _) => { if (demo != null) RunDemo(); };
     }
 
     private void BuildUi()
@@ -105,21 +102,5 @@ public class MainForm : Form
         if (lastFile == null) return;
         if (DocxBuilder.OpenInWriter(lastFile, out var how)) lblStatus.Text = $"Документ відкрито: {how}";
         else MessageBox.Show(this, how, "Не вдалося відкрити документ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-    }
-
-    private async void RunDemo()
-    {
-        await Task.Delay(500);
-        if (demo == "start") { Refresh(); return; }
-        if (demo == "random") { cbFill.SelectedIndex = 2; nRows.Value = 8; nCols.Value = 4; tbTitle.Text = "Таблиця випадкових чисел"; }
-        if (demo == "wide") { cbFill.SelectedIndex = 1; nRows.Value = 6; nCols.Value = 9; tbTitle.Text = "Таблиця добутків"; }
-        if (demo == "open" || demo == "openrandom" || demo == "openwide")
-        {
-            if (demo == "openrandom") { cbFill.SelectedIndex = 2; nRows.Value = 8; nCols.Value = 4; tbTitle.Text = "Таблиця випадкових чисел"; }
-            if (demo == "openwide") { cbFill.SelectedIndex = 1; nRows.Value = 6; nCols.Value = 9; tbTitle.Text = "Таблиця добутків"; }
-            Create(true); return;
-        }
-        btnCreate.PerformClick();
-        Refresh();
     }
 }

@@ -16,11 +16,9 @@ public class MainForm : Form
     private readonly StatusStrip status = new();
     private readonly ToolStripStatusLabel lblInfo = new() { Text = "Зображення не завантажено", Spring = true, TextAlign = ContentAlignment.MiddleLeft };
     private readonly ToolStripStatusLabel lblMode = new();
-    private readonly string? demo;
 
-    public MainForm(string? demo)
+    public MainForm()
     {
-        this.demo = demo;
         Text = "Виведення зображення у форму (OnPaint)";
         ClientSize = new Size(760, 560);
         StartPosition = FormStartPosition.CenterScreen;
@@ -29,7 +27,6 @@ public class MainForm : Form
         ResizeRedraw = true;     // при зміні розміру форма перемальовується
         BuildUi();
         LoadImage(SampleImage.EnsureFile());
-        Shown += (_, _) => { if (demo != null) RunDemo(); };
     }
 
     private void BuildUi()
@@ -116,23 +113,6 @@ public class MainForm : Form
                 var dest = new Rectangle(0, topY, availW, availH);
                 g.DrawImage(image, dest, src, GraphicsUnit.Pixel);
                 break;
-        }
-    }
-
-    private async void RunDemo()
-    {
-        await Task.Delay(500);
-        if (demo == "natural") { SetMode(DrawMode.Natural); Refresh(); }
-        if (demo == "fit") { SetMode(DrawMode.Fit); }
-        if (demo == "prop") { SetMode(DrawMode.Proportional); }
-        if (demo == "frag") { SetMode(DrawMode.Fragment); }
-        if (demo == "resize") { ClientSize = new Size(900, 480); SetMode(DrawMode.Proportional); await Task.Delay(500); Refresh(); }
-        if (demo == "open") OpenFile();
-        if (demo == "bad")
-        {
-            string bad = Path.Combine(AppContext.BaseDirectory, "Images", "broken.png");
-            File.WriteAllText(bad, "це не зображення");
-            LoadImage(bad);
         }
     }
 }

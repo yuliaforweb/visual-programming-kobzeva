@@ -9,19 +9,16 @@ public class MainForm : Form
     private readonly TextBox txtOut = new() { Multiline = true, ReadOnly = true, Font = new Font("Consolas", 10.5f), BackColor = Color.White, ScrollBars = ScrollBars.Vertical };
     private readonly Label lblOffice = new() { AutoSize = true, ForeColor = Color.FromArgb(30, 110, 50) };
     private readonly ToolStripStatusLabel lblStatus = new() { Text = "Введіть коефіцієнти системи" };
-    private readonly string? demo;
     private string? lastFile;
 
-    public MainForm(string? demo)
+    public MainForm()
     {
-        this.demo = demo;
         Text = "Розв'язання СЛАР функціями табличного процесора";
         ClientSize = new Size(640, 470);
         StartPosition = FormStartPosition.CenterScreen;
         Font = new Font("Segoe UI", 9.5f);
         BuildUi();
         LoadVariant1();
-        Shown += (_, _) => { if (demo != null) RunDemo(); };
     }
 
     private void BuildUi()
@@ -93,17 +90,6 @@ public class MainForm : Form
             string.Join("\r\n", x.Select((v, i) => $"  x{i + 1} = {v:0.####}")) +
             $"\r\nФайл для табличного процесора: {Path.GetFileName(path)}\r\nФункції в таблиці: MDETERM, MINVERSE, MMULT";
         lblStatus.Text = "Книгу створено, відкриваємо Calc";
-        if (demo != "nolaunch") SheetBuilder.OpenInCalc(path, out _);
-    }
-
-    private async void RunDemo()
-    {
-        await Task.Delay(500);
-        if (demo == "start") { Refresh(); return; }
-        if (demo == "singular") { btnSing.PerformClick(); await Task.Delay(200); btnSolve.PerformClick(); return; }
-        if (demo == "badinput") { grid.Rows[1].Cells[2].Value = "abc"; btnSolve.PerformClick(); return; }
-        if (demo == "alt") { Load(new double[,] { { 4, 1, 2 }, { 3, 5, 1 }, { 1, 1, 3 } }, new double[] { 4, 7, 3 }); }
-        btnSolve.PerformClick();
-        Refresh();
+        SheetBuilder.OpenInCalc(path, out _);
     }
 }
