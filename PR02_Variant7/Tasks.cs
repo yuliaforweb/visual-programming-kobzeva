@@ -30,7 +30,7 @@ public static class Tasks
         }
     }
 
-    // читаємо дійсне число, кому теж приймаємо
+    // читаємо дійсне число, кома в дробових числах теж приймається
     public static bool TryNum(string s, out double x)
     {
         s = s.Trim().Replace(',', '.');

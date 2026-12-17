@@ -83,7 +83,7 @@ public class MainForm : Form
         y += dy;
         frame++;
 
-        // межі рахуємо за повною шириною й висотою пташки (з крилом, хвостом, дзьобом, лапками)
+        // межі обчислюємо за повною шириною й висотою пташки (з крилом, хвостом, дзьобом, лапками)
         float left = -Bird.Left * scale;
         float right = canvas.Width - Bird.Right * scale;
         float top = -Bird.Top * scale;

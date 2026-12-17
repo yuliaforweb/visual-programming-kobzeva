@@ -65,7 +65,7 @@ public class MainForm : Form
         lblStatus.Text = "Дані пораховано в програмі (можна відкрити XML з ПР8)";
     }
 
-    // рахуємо значення в масив
+    // обчислюємо значення в масив
     private void LoadData(double[] x, double[] a)
     {
         xs = x;
