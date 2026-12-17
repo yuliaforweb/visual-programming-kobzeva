@@ -9,10 +9,10 @@ public static class DocxBuilder
 {
     public static string[,] MakeData(int rows, int cols, string mode)
     {
-        var d = new string[rows + 1, cols];
+        var d = new string[rows, cols];   // перший рядок — шапка, тож усього рівно N рядків
         var rnd = new Random(43);
         for (int j = 0; j < cols; j++) d[0, j] = $"Стовпець {j + 1}";
-        for (int i = 1; i <= rows; i++)
+        for (int i = 1; i < rows; i++)
             for (int j = 0; j < cols; j++)
                 d[i, j] = mode switch
                 {
@@ -59,7 +59,7 @@ public static class DocxBuilder
             sb.Append("</w:tr>");
         }
         sb.Append("</w:tbl>");
-        sb.Append($"<w:p><w:pPr><w:spacing w:before=\"240\"/></w:pPr><w:r><w:rPr><w:i/></w:rPr><w:t>Таблиця: {rows - 1} рядків, {cols} стовпців.</w:t></w:r></w:p>");
+        sb.Append($"<w:p><w:pPr><w:spacing w:before=\"240\"/></w:pPr><w:r><w:rPr><w:i/></w:rPr><w:t>Таблиця: {rows} рядків, {cols} стовпців.</w:t></w:r></w:p>");
         sb.Append($"<w:sectPr><w:pgSz w:w=\"{pageW}\" w:h=\"{pageH}\"{(landscape ? " w:orient=\"landscape\"" : "")}/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/></w:sectPr>");
         sb.Append("</w:body></w:document>");
 

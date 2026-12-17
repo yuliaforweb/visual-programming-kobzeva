@@ -4,7 +4,7 @@ namespace Lab13_DocxTable;
 
 public class MainForm : Form
 {
-    private readonly NumericUpDown nRows = new() { Minimum = 1, Maximum = 50, Value = 6, Width = 70 };
+    private readonly NumericUpDown nRows = new() { Minimum = 2, Maximum = 50, Value = 6, Width = 70 };
     private readonly NumericUpDown nCols = new() { Minimum = 1, Maximum = 15, Value = 5, Width = 70 };
     private readonly TextBox tbTitle = new() { Text = "Таблиця добутків", Width = 330 };
     private readonly ComboBox cbFill = new() { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
@@ -33,8 +33,8 @@ public class MainForm : Form
         lblOffice.Text = "Текстовий процесор: LibreOffice Writer (формат .docx)";
         lblOffice.Location = new Point(14, 12); lblOffice.ForeColor = Color.FromArgb(30, 110, 50);
         Controls.Add(lblOffice);
-        Controls.Add(new Label { Text = "Кількість рядків N:", Location = new Point(14, 46), AutoSize = true }); nRows.Location = new Point(160, 42);
-        Controls.Add(new Label { Text = "Кількість стовпців M:", Location = new Point(250, 46), AutoSize = true }); nCols.Location = new Point(410, 42);
+        Controls.Add(new Label { Text = "Рядків N (разом із шапкою):", Location = new Point(14, 46), AutoSize = true }); nRows.Location = new Point(240, 42);
+        Controls.Add(new Label { Text = "Кількість стовпців M:", Location = new Point(330, 46), AutoSize = true }); nCols.Location = new Point(490, 42);
         Controls.Add(new Label { Text = "Заголовок:", Location = new Point(14, 82), AutoSize = true }); tbTitle.Location = new Point(130, 78);
         Controls.Add(new Label { Text = "Заповнення:", Location = new Point(14, 118), AutoSize = true }); cbFill.Location = new Point(130, 114);
         cbFill.Items.AddRange(new object[] { "Індекси (Р1С1)", "Добуток індексів", "Випадкові числа" });
